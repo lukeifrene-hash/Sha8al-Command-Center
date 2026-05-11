@@ -1,5 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import type { WorkspaceStatus } from '../main/workspace'
+import type { FetchGtmMetricsResult } from '../main/gtm-metrics'
 
 contextBridge.exposeInMainWorld('api', {
   platform: process.platform,
@@ -49,4 +50,11 @@ contextBridge.exposeInMainWorld('api', {
     > => ipcRenderer.invoke('git:commit-and-push'),
   },
 
+  // gtm-web-022: Bearer-gated funnel metrics fetch from the Burnish app.
+  // Key + URL come from main-process .env (gitignored) — never exposed to
+  // the renderer / public source tree.
+  gtm: {
+    fetchMetrics: (): Promise<FetchGtmMetricsResult> =>
+      ipcRenderer.invoke('gtm:fetch-metrics'),
+  },
 })

@@ -4,6 +4,7 @@ import fs from 'fs'
 
 import { mergeCanonicalAgentRoster } from './canonical-agents'
 import { commitAndPush } from './git'
+import { fetchGtmMetrics } from './gtm-metrics'
 import {
   configureWorkspace,
   createStarterRoadmap,
@@ -203,6 +204,13 @@ ipcMain.handle('workspace:generateTracker', async () => {
 
 ipcMain.handle('git:commit-and-push', async () => {
   return commitAndPush()
+})
+
+// gtm-web-022: fetch funnel metrics from the Burnish app (Bearer-gated).
+// Key + base URL come from .env (gitignored) so they never reach the
+// renderer or the public source tree.
+ipcMain.handle('gtm:fetch-metrics', async () => {
+  return fetchGtmMetrics()
 })
 
 // ─── App Lifecycle ───────────────────────────────────────────────────────────
